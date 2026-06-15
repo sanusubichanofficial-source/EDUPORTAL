@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>📅 Daily Attendance Summary</h1>
+    {% if session['role'] == 'student' %}
+    <a href="{{ url_for('attendance_marking') }}" class="btn-pill" style="text-decoration:none;">+ Mark New</a>
+    {% endif %}
+</div>
+
+{% if session['role'] == 'teacher' %}
+<div class="search-panel">
+    <form method="GET" action="{{ url_for('attendance_history') }}">
+        <label>🔍 Search Student ID:</label>
+        <input type="text" name="student_id" placeholder="Enter ID (e.g. 23BC077)" value="{{ search_id if search_id }}">
+        <button type="submit" class="btn-pill" style="width:auto; padding: 10px 24px;">Search</button>
+        {% if search_id %}
+        <a href="{{ url_for('attendance_history') }}" style="color: var(--danger); text-decoration: none; font-weight: 600; font-size: 0.88rem;">✕ Clear</a>
+        {% endif %}
+    </form>
+</div>
+{% endif %}
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 18%;">Date</th>
+                <th>Subject Wise Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for date, records in grouped_data.items() %}
+            <tr>
+                <td style="font-weight: 700; color: var(--accent2); vertical-align: top; padding-top: 18px;">{{ date }}</td>
+                <td style="padding: 14px 18px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                        {% for r in records %}
+                        <div class="att-card {% if r.status == 'Absent' %}absent{% endif %}">
+                            <div class="subject-name">{{ r.subject }}</div>
+                            <div class="teacher-name">Prof. {{ r.teacher }}</div>
+                            <div style="margin-top: 8px;">
+                                {% if r.status == 'Present' %}
+                                <span class="badge badge-present">✅ Present</span>
+                                {% else %}
+                                <span class="badge badge-absent">❌ Absent</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2">
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            {% if session['role'] == 'teacher' and not search_id %}🔍{% else %}📭{% endif %}
+                        </div>
+                        <p>
+                            {% if session['role'] == 'teacher' and not search_id %}
+                                Enter a Student ID above to view attendance records.
+                            {% else %}
+                                No attendance records found.
+                            {% endif %}
+                        </p>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

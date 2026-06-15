@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>📚 Academic Assignments</h1>
+</div>
+
+<div class="dashboard-grid">
+    {% for asgn in assignments %}
+    <div class="card" style="position: relative;">
+        <div class="asgn-date-tag">📅 {{ asgn.posted_date }}</div>
+        <div style="margin-top: 10px;">
+            <div class="asgn-subject">{{ asgn.subject }}</div>
+            <h3>{{ asgn.title }}</h3>
+            <div class="asgn-deadline">⏰ Deadline: <span>{{ asgn.deadline }}</span></div>
+        </div>
+        {% if asgn.file_name %}
+        <a href="{{ url_for('static', filename='uploads/' + asgn.file_name) }}" target="_blank" class="asgn-download">
+            📄 Download Material
+        </a>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="empty-state" style="grid-column: 1/-1;">
+        <div class="empty-icon">📭</div>
+        <p>No assignments posted yet. Check back later.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

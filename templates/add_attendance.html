@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>✍️ Mark Attendance</h1>
+</div>
+
+<div class="form-panel">
+    <form method="POST" action="{{ url_for('attendance_marking') }}" id="attendance-form">
+
+        <div class="date-banner">
+            <label>📆 Select Date:</label>
+            <input type="date" name="date" required style="width:auto;">
+        </div>
+
+        <div class="table-wrapper">
+            <table id="attendance-table">
+                <thead>
+                    <tr>
+                        <th>Subject Name</th>
+                        <th>Teacher Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr>
+                        <td><input type="text" name="subject[]" placeholder="e.g. Data Analytics" required></td>
+                        <td><input type="text" name="teacher[]" placeholder="Teacher Name" required></td>
+                        <td>
+                            <select name="status[]">
+                                <option value="Present">✅ Present</option>
+                                <option value="Absent">❌ Absent</option>
+                            </select>
+                        </td>
+                        <td><span class="primary-label">Primary</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="btn-actions">
+            <button type="button" class="btn-outline" onclick="addRow()">+ Add Another Subject</button>
+            <button type="submit" class="btn-pill btn-success">💾 Save Attendance</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+function addRow() {
+    var tbody = document.getElementById('table-body');
+    var row = document.createElement('tr');
+    row.innerHTML = `
+        <td><input type="text" name="subject[]" placeholder="Subject" required></td>
+        <td><input type="text" name="teacher[]" placeholder="Teacher" required></td>
+        <td>
+            <select name="status[]">
+                <option value="Present">✅ Present</option>
+                <option value="Absent">❌ Absent</option>
+            </select>
+        </td>
+        <td>
+            <button type="button" class="btn-remove" onclick="this.parentNode.parentNode.remove()">Remove</button>
+        </td>
+    `;
+    tbody.appendChild(row);
+}
+
+function removeRow(btn) {
+    var row = btn.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+}
+</script>
+
+{% endblock %}

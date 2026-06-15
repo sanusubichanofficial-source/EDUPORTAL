@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="logo-icon">📝</div>
+            <h1>Join EduPortal</h1>
+            <p>Create your account to get started</p>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="username" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <select name="role" id="roleSelect" onchange="toggleFields()">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+            </div>
+            <div class="form-group" id="studentIdSection">
+                <label>College Student ID</label>
+                <input type="text" name="college_id" placeholder="e.g. 2026-CS-01">
+            </div>
+            <button type="submit" class="btn-pill">Create Account →</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Sign In</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFields() {
+    var role = document.getElementById("roleSelect").value;
+    var idSection = document.getElementById("studentIdSection");
+    idSection.style.display = (role === "student") ? "block" : "none";
+}
+</script>
+{% endblock %}

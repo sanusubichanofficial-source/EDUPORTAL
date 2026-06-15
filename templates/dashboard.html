@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Welcome back, {{ session['username'] }} 👋</h1>
+</div>
+
+<div class="dashboard-grid">
+    {% if session['role'] == 'student' %}
+    <a href="{{ url_for('attendance_marking') }}" class="card">
+        <div class="card-icon">✍️</div>
+        <h3>Mark Attendance</h3>
+        <p>Submit your presence for today's classes and subjects.</p>
+    </a>
+    {% endif %}
+
+    <a href="{{ url_for('attendance_history') }}" class="card">
+        <div class="card-icon">📅</div>
+        <h3>Attendance History</h3>
+        <p>Review daily records, dates, and subject-wise logs.</p>
+    </a>
+
+    <a href="{{ url_for('assignments') }}" class="card">
+        <div class="card-icon">📚</div>
+        <h3>Assignments</h3>
+        <p>Browse posted tasks, deadlines, and downloadable files.</p>
+    </a>
+
+    {% if session['role'] == 'teacher' %}
+    <a href="{{ url_for('add_assignment') }}" class="card">
+        <div class="card-icon">📤</div>
+        <h3>Upload Assignment</h3>
+        <p>Post new tasks and materials for the batch.</p>
+    </a>
+    {% endif %}
+</div>
+
+{% endblock %}
